@@ -1,0 +1,145 @@
+:root {
+  --bg-start: #f3efe0;
+  --bg-end: #d9e4f5;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --cell-bg: #f8fafc;
+  --cell-border: #cbd5e1;
+  --win-bg: #bbf7d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+}
+
+.app {
+  width: min(92vw, 420px);
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  text-align: center;
+  color: #b45309;
+}
+
+.status-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.status {
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.btn {
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.win-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.win-line.visible {
+  opacity: 1;
+}
+
+.win-line line {
+  stroke: #0f766e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.win-line line.animate {
+  animation: draw-win-line 280ms ease-out forwards;
+}
+
+@keyframes draw-win-line {
+  from {
+    stroke-dashoffset: var(--line-length, 0);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--cell-border);
+  border-radius: 12px;
+  background: var(--cell-bg);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cell:hover {
+  border-color: var(--primary);
+}
+
+.cell:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.cell.win {
+  background: var(--win-bg);
+  border-color: #22c55e;
+}
+
+@media (max-width: 420px) {
+  .status-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
